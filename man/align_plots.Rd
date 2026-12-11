@@ -47,10 +47,14 @@ p2 <- ggplot(mpg, aes(manufacturer, displ)) + geom_point(color="red") +
   scale_y_continuous(position = "right") +
   theme_half_open() + theme(axis.text.x = element_blank())
 
-# manually align and plot on top of each other
-aligned_plots <- align_plots(p1, p2, align="hv", axis="tblr")
+# Align the panel boundaries. Each plot keeps its own y scale.
+aligned_plots <- align_plots(p1, p2, align = "hv", axis = "tblr")
 
 # Note: In most cases two y-axes should not be used, but this example
 # illustrates how one could accomplish it.
-ggdraw(aligned_plots[[1]]) + draw_plot(aligned_plots[[2]])
+# Draw both grobs on the same canvas. ggdraw(aligned_plots[[1]]) is
+# shorthand for ggdraw() + draw_plot(aligned_plots[[1]]).
+ggdraw() +
+  draw_plot(aligned_plots[[1]]) +
+  draw_plot(aligned_plots[[2]])
 }
