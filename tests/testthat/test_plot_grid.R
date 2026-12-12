@@ -112,3 +112,25 @@ test_that("labels reorder by byrow", {
   g <- plot_grid(plotlist = p_list, ncol = 2, labels = 1:3, byrow = FALSE)
   expect_equal(layer_data(g, 4)$label, 3)
 })
+
+test_that("label_format_fun formats generated and supplied labels", {
+  p <- ggplot()
+  format_labels <- function(labels) paste0(labels, ")")
+
+  automatic <- plot_grid(p, p, labels = "AUTO", label_format_fun = format_labels)
+  expect_equal(layer_data(automatic, 2)$label, "A)")
+  expect_equal(layer_data(automatic, 4)$label, "B)")
+
+  custom <- plot_grid(
+    p, p, p, ncol = 2, byrow = FALSE, labels = c("one", NA, "three"),
+    label_format_fun = format_labels
+  )
+  expect_equal(layer_data(custom, 2)$label, "one)")
+  expect_equal(layer_data(custom, 4)$label, "three)")
+  expect_true(is.na(layer_data(custom, 6)$label))
+
+  expect_error(
+    plot_grid(p, p, labels = "auto", label_format_fun = function(labels) "a)"),
+    "one label per input"
+  )
+})

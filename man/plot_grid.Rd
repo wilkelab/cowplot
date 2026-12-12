@@ -26,7 +26,8 @@ plot_grid(
   greedy = TRUE,
   byrow = TRUE,
   cols = NULL,
-  rows = NULL
+  rows = NULL,
+  label_format_fun = NULL
 )
 }
 \arguments{
@@ -90,6 +91,10 @@ sometimes be more powerful.}
 \item{cols}{Deprecated. Use \code{ncol}.}
 
 \item{rows}{Deprecated. Use \code{nrow}.}
+
+\item{label_format_fun}{(optional) Function that receives the generated or
+supplied labels as a vector and returns one label per input. Missing
+labels are skipped.}
 }
 \description{
 Arrange multiple plots into a grid.
@@ -122,6 +127,7 @@ plot_grid(
 plot_grid(p1, p2, p3,
   nrow = 3,
   labels = "AUTO",
+  label_format_fun = function(labels) paste0(labels, ")"),
   label_size = 12,
   align = "v"
 )
