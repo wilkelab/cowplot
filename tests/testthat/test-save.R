@@ -17,3 +17,7 @@ test_that("save_plot leaves the null graphics device selected", {
   expect_true(file.exists(output))
   expect_identical(grDevices::dev.cur(), null_device)
 })
+
+test_that("ggsave2 is an alias for ggplot2::ggsave", {
+  expect_identical(ggsave2, ggplot2::ggsave)
+})

@@ -1,7 +1,10 @@
 # cowplot (development version)
 
-- `save_plot()` and `ggsave2()` avoid opening the default graphics device when
-  called with no active device, preventing an extra `Rplots.pdf` file (#204).
+- `ggsave2()` is now an alias for `ggplot2::ggsave()`. This prevents
+  `ggsave2()` and `save_plot()` from creating an extra `Rplots.pdf` file
+  when no graphics device is open (#204). Both functions now respect
+  `pdf.options()`. To enable the Dingbats font for small points in PDF
+  output, use `pdf.options(useDingbats = TRUE)`.
 
 # cowplot 1.2.0
 
