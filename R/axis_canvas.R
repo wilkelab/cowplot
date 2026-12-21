@@ -193,7 +193,8 @@ get_scale_limits <- function(scale)
     if (is.waive(scale$expand)) expand <- c(0.05, 0)
     else expand <- scale$expand
 
-    scales::expand_range(range, expand[1], expand[2])
+    expand <- rep_len(expand, 4L)
+    scales::expand_range(range, expand[c(1L, 3L)], expand[c(2L, 4L)])
   }
 }
 

@@ -1,3 +1,7 @@
+# cowplot (development version)
+
+- fix asymmetric continuous scale expansion in `axis_canvas()` (#159)
+
 # cowplot 1.2.0
 
 - fix `get_legend()` for redesigned ggplot legend system (#202)
