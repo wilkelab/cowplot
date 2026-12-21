@@ -161,8 +161,12 @@ p2
 
 Now we align the two plots and then overlay them. The resulting plot has dual axes, and making such plots is usually discouraged. I present this example here only to show the types of effects we can achieve when plot alignment and plot placement are separated.
 
+`align_plots()` returns two grobs with aligned panel boundaries. Each plot keeps its original y scale. `ggdraw()` creates the canvas, and each `draw_plot()` call draws a grob across the full canvas. Passing the first grob directly to `ggdraw()` creates the canvas and draws that grob in one call.
+
 ```{r fig.width = 5.5}
-aligned_plots <- align_plots(p1, p2, align="hv", axis="tblr")
-ggdraw(aligned_plots[[1]]) + draw_plot(aligned_plots[[2]])
+aligned_plots <- align_plots(p1, p2, align = "hv", axis = "tblr")
+ggdraw() +
+  draw_plot(aligned_plots[[1]]) +
+  draw_plot(aligned_plots[[2]])
 ```
 
