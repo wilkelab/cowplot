@@ -40,6 +40,9 @@
 #' @param byrow Logical value indicating if the plots should be arrange by row (default) or by column.
 #' @param rows Deprecated. Use \code{nrow}.
 #' @param cols Deprecated. Use \code{ncol}.
+#' @param label_format_fun (optional) Function that receives the generated or
+#'   supplied labels as a vector and returns one label per input. Missing
+#'   labels are skipped.
 #' @examples
 #' library(ggplot2)
 #'
@@ -68,6 +71,7 @@
 #' plot_grid(p1, p2, p3,
 #'   nrow = 3,
 #'   labels = "AUTO",
+#'   label_format_fun = function(labels) paste0(labels, ")"),
 #'   label_size = 12,
 #'   align = "v"
 #' )
@@ -139,7 +143,7 @@ plot_grid <- function(..., plotlist = NULL, align = c("none", "h", "v", "hv"),
                       label_fontfamily = NULL, label_fontface = "bold", label_colour = NULL,
                       label_x = 0, label_y = 1,
                       hjust = -0.5, vjust = 1.5, scale = 1., greedy = TRUE,
-                      byrow = TRUE, cols = NULL, rows = NULL) {
+                      byrow = TRUE, cols = NULL, rows = NULL, label_format_fun = NULL) {
 
   # Make a list from the ... arguments and plotlist
   plots <- c(list(...), plotlist)
@@ -190,6 +194,17 @@ plot_grid <- function(..., plotlist = NULL, align = c("none", "h", "v", "hv"),
     labels <- LETTERS[1:num_plots]
   else if ("auto" %in% labels)
     labels <- letters[1:num_plots]
+
+  if (!is.null(label_format_fun)) {
+    present <- !is.na(labels)
+    if (any(present)) {
+      formatted <- label_format_fun(labels[present])
+      if (length(formatted) != sum(present)) {
+        stop("`label_format_fun` must return one label per input label.", call. = FALSE)
+      }
+      labels[present] <- formatted
+    }
+  }
 
   # label adjustments can be provided globally for all labels
   # or individually for each label

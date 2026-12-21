@@ -1,3 +1,8 @@
+# cowplot (development version)
+
+- `plot_grid()` gains `label_format_fun` for formatting automatic and supplied
+  plot labels (#214).
+
 # cowplot 1.2.0
 
 - fix `get_legend()` for redesigned ggplot legend system (#202)
