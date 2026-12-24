@@ -1,59 +1,14 @@
-#' Cowplot reimplementation of `ggsave()`.
+#' Save a plot with `ggsave()`.
 #'
-#' This function behaves just like [ggplot2::ggsave()]. The main difference is
-#' that by default it doesn't use the Dingbats font for pdf output. The Dingbats font
-#' causes problems with some pdf readers.
-#' @param filename Filename of the plot.
-#' @param plot Plot to save, defaults to last plot displayed.
-#' @param device Device to use, automatically extract from file name extension.
-#' @param path Path to save plot to (if you just want to set `path` and not
-#'    `filename`).
-#' @param scale Scaling factor.
-#' @param width Width (defaults to the width of current plotting window).
-#' @param height Height (defaults to the height of current plotting window).
-#' @param units Units for width and height when either one is explicitly specified (in, cm, or mm).
-#' @param dpi DPI to use for raster graphics.
-#' @param limitsize When `TRUE` (the default), `ggsave2()` will not
-#'   save images larger than 50x50 inches, to prevent the common error of
-#'   specifying dimensions in pixels.
-#' @param ... Other arguments to be handed to the plot device.
+#' `ggsave2()` is an alias for [ggplot2::ggsave()]. See that function for
+#' the full list of arguments.
+#'
+#' For PDF output, `ggsave2()` and [save_plot()] respect the settings in
+#' [grDevices::pdf.options()]. To enable the Dingbats font for small points,
+#' use `pdf.options(useDingbats = TRUE)`.
+#' @usage NULL
 #' @export
-ggsave2 <- function(filename, plot = ggplot2::last_plot(), device = NULL, path = NULL, scale = 1,
-                        width = NA, height = NA, units = c("in", "cm", "mm"), dpi = 300, limitsize = TRUE, ...) {
-
-  # arguments we want to hand off to ggplot2::ggsave only if explicitly provided
-  ggsave_args <- c("plot", "path", "scale", "width", "height", "units", "dpi", "limitsize")
-
-  # match ggsave_args to args provided
-  args <- as.list(match.call())
-  args[[1]] <- NULL # remove the function call
-  args <- args[stats::na.omit(match(ggsave_args, names(args)))] # remove other args
-
-  args_dotdotdot <- list(...)
-
-  # if device isn't provided, try to infer from filename
-  if (is.null(device)) {
-    device <- tolower(tools::file_ext(filename))
-  }
-
-  if (identical(device, "pdf") || identical(device, grDevices::pdf)) {
-    # pdf device specified either by filename extension or by character string
-    # set useDingbats option unless provided
-
-    if (!"useDingbats" %in% names(args_dotdotdot))
-      args_dotdotdot <- append(args_dotdotdot, list(useDingbats = FALSE))
-
-  }
-
-  # combine all the args
-  args <- c(list(filename = filename), args, device = device, args_dotdotdot)
-
-  # call ggplot2::ggsave while saving and afterwards restoring the current graphics device
-  cur_dev <- grDevices::dev.cur()
-  x <- do.call(ggplot2::ggsave, args, envir = parent.frame())
-  grDevices::dev.set(cur_dev)
-  invisible(x)
-}
+ggsave2 <- ggplot2::ggsave
 
 
 #' Alternative to `ggsave()`, with better support for multi-figure plots.
@@ -159,7 +114,6 @@ save_plot <- function(filename, plot, ncol = 1, nrow = 1,
     base_width <- base_height * base_aspect_ratio
   }
 
-  # make clear we're using the cowplot function, not the ggplot2 one
   cowplot::ggsave2(filename = filename, plot = plot, width = base_width*cols, height = base_height*rows, ...)
 }
 

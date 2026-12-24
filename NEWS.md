@@ -1,3 +1,11 @@
+# cowplot (development version)
+
+- `ggsave2()` is now an alias for `ggplot2::ggsave()`. This prevents
+  `ggsave2()` and `save_plot()` from creating an extra `Rplots.pdf` file
+  when no graphics device is open (#204). Both functions now respect
+  `pdf.options()`. To enable the Dingbats font for small points in PDF
+  output, use `pdf.options(useDingbats = TRUE)`.
+
 # cowplot 1.2.0
 
 - fix `get_legend()` for redesigned ggplot legend system (#202)
