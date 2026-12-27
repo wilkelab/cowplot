@@ -5,6 +5,8 @@
   when no graphics device is open (#204). Both functions now respect
   `pdf.options()`. To enable the Dingbats font for small points in PDF
   output, use `pdf.options(useDingbats = TRUE)`.
+- `plot_grid()` gains `label_format_fun` for formatting automatic and supplied
+  plot labels (#214).
 
 # cowplot 1.2.0
 
