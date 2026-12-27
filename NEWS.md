@@ -5,6 +5,7 @@
   when no graphics device is open (#204). Both functions now respect
   `pdf.options()`. To enable the Dingbats font for small points in PDF
   output, use `pdf.options(useDingbats = TRUE)`.
+- fix asymmetric continuous scale expansion in `axis_canvas()` (#159)
 
 # cowplot 1.2.0
 
