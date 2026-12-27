@@ -2,50 +2,13 @@
 % Please edit documentation in R/save.R
 \name{ggsave2}
 \alias{ggsave2}
-\title{Cowplot reimplementation of \code{ggsave()}.}
-\usage{
-ggsave2(
-  filename,
-  plot = ggplot2::last_plot(),
-  device = NULL,
-  path = NULL,
-  scale = 1,
-  width = NA,
-  height = NA,
-  units = c("in", "cm", "mm"),
-  dpi = 300,
-  limitsize = TRUE,
-  ...
-)
-}
-\arguments{
-\item{filename}{Filename of the plot.}
-
-\item{plot}{Plot to save, defaults to last plot displayed.}
-
-\item{device}{Device to use, automatically extract from file name extension.}
-
-\item{path}{Path to save plot to (if you just want to set \code{path} and not
-\code{filename}).}
-
-\item{scale}{Scaling factor.}
-
-\item{width}{Width (defaults to the width of current plotting window).}
-
-\item{height}{Height (defaults to the height of current plotting window).}
-
-\item{units}{Units for width and height when either one is explicitly specified (in, cm, or mm).}
-
-\item{dpi}{DPI to use for raster graphics.}
-
-\item{limitsize}{When \code{TRUE} (the default), \code{ggsave2()} will not
-save images larger than 50x50 inches, to prevent the common error of
-specifying dimensions in pixels.}
-
-\item{...}{Other arguments to be handed to the plot device.}
-}
+\title{Save a plot with \code{ggsave()}.}
 \description{
-This function behaves just like \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}. The main difference is
-that by default it doesn't use the Dingbats font for pdf output. The Dingbats font
-causes problems with some pdf readers.
+\code{ggsave2()} is an alias for \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}. See that function for
+the full list of arguments.
+}
+\details{
+For PDF output, \code{ggsave2()} and \code{\link[=save_plot]{save_plot()}} respect the settings in
+\code{\link[grDevices:pdf.options]{grDevices::pdf.options()}}. To enable the Dingbats font for small points,
+use \code{pdf.options(useDingbats = TRUE)}.
 }
